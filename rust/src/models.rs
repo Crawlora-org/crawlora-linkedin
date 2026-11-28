@@ -17,7 +17,11 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLinkedinCustomer {
-    #[serde(rename = "follower_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "follower_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub follower_count: Option<i64>,
     #[serde(rename = "industry", default, skip_serializing_if = "Option::is_none")]
     pub industry: Option<String>,
@@ -35,17 +39,37 @@ pub struct ModelLinkedinCustomer {
 pub struct ModelLinkedinLinkedinCompanyResponse {
     #[serde(rename = "about", default, skip_serializing_if = "Option::is_none")]
     pub about: Option<String>,
-    #[serde(rename = "affiliated_pages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "affiliated_pages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub affiliated_pages: Option<Vec<ModelLinkedinPage>>,
-    #[serde(rename = "company_size", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "company_size",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub company_size: Option<String>,
-    #[serde(rename = "follower_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "follower_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub follower_count: Option<i64>,
-    #[serde(rename = "founded_on", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "founded_on",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub founded_on: Option<i64>,
     #[serde(rename = "headline", default, skip_serializing_if = "Option::is_none")]
     pub headline: Option<String>,
-    #[serde(rename = "headquarters", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "headquarters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub headquarters: Option<String>,
     #[serde(rename = "industry", default, skip_serializing_if = "Option::is_none")]
     pub industry: Option<String>,
@@ -57,13 +81,25 @@ pub struct ModelLinkedinLinkedinCompanyResponse {
     pub logo: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "num_of_employees_on_linkedin", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "num_of_employees_on_linkedin",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub num_of_employees_on_linkedin: Option<i64>,
     #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
     pub products: Option<Vec<ModelLinkedinProduct>>,
-    #[serde(rename = "similar_pages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "similar_pages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub similar_pages: Option<Vec<ModelLinkedinPage>>,
-    #[serde(rename = "specialties", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "specialties",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub specialties: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -79,15 +115,35 @@ pub struct ModelLinkedinLinkedinCompanyResponse {
 pub struct ModelLinkedinLinkedinProductResponse {
     #[serde(rename = "about", default, skip_serializing_if = "Option::is_none")]
     pub about: Option<String>,
-    #[serde(rename = "category_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_link: Option<String>,
-    #[serde(rename = "category_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_name: Option<String>,
-    #[serde(rename = "cover_image", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "cover_image",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub cover_image: Option<String>,
-    #[serde(rename = "external_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "external_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub external_link: Option<String>,
-    #[serde(rename = "featured_customers", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "featured_customers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub featured_customers: Option<Vec<ModelLinkedinCustomer>>,
     #[serde(rename = "link", default, skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
@@ -97,13 +153,29 @@ pub struct ModelLinkedinLinkedinProductResponse {
     pub medias: Option<Vec<ModelLinkedinMedia>>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "organization_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "organization_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub organization_link: Option<String>,
-    #[serde(rename = "organization_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "organization_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub organization_name: Option<String>,
-    #[serde(rename = "other_products", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "other_products",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub other_products: Option<Vec<ModelLinkedinProduct>>,
-    #[serde(rename = "similar_products", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "similar_products",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub similar_products: Option<Vec<ModelLinkedinProduct>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -113,7 +185,11 @@ pub struct ModelLinkedinLinkedinProductResponse {
 pub struct ModelLinkedinLocation {
     #[serde(rename = "address", default, skip_serializing_if = "Option::is_none")]
     pub address: Option<String>,
-    #[serde(rename = "is_primary", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_primary",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_primary: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -145,9 +221,17 @@ pub struct ModelLinkedinPage {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLinkedinProduct {
-    #[serde(rename = "category_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_link: Option<String>,
-    #[serde(rename = "category_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_name: Option<String>,
     #[serde(rename = "link", default, skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
@@ -161,7 +245,11 @@ pub struct ModelLinkedinProduct {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLinkedinProductCategoriesResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelLinkedinProductCategoryItem>>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -177,7 +265,11 @@ pub struct ModelLinkedinProductCategoryItem {
     pub link: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "universal_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "universal_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub universal_name: Option<String>,
     #[serde(rename = "urn", default, skip_serializing_if = "Option::is_none")]
     pub urn: Option<String>,
@@ -187,11 +279,23 @@ pub struct ModelLinkedinProductCategoryItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLinkedinProductSearchResultItem {
-    #[serde(rename = "category_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_link: Option<String>,
-    #[serde(rename = "category_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_name: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -201,7 +305,11 @@ pub struct ModelLinkedinProductSearchResultItem {
     pub logo: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "organization_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "organization_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub organization_name: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -209,7 +317,11 @@ pub struct ModelLinkedinProductSearchResultItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLinkedinProductsSearchResponse {
-    #[serde(rename = "next_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "next_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_start: Option<i64>,
     #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
     pub products: Option<Vec<ModelLinkedinProductSearchResultItem>>,
@@ -225,21 +337,41 @@ pub struct ModelLinkedinProductsSearchResponse {
 pub struct ModelLinkedinUpdate {
     #[serde(rename = "author", default, skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
-    #[serde(rename = "author_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "author_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub author_link: Option<String>,
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
     pub images: Option<Vec<String>>,
-    #[serde(rename = "is_reposted", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_reposted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_reposted: Option<bool>,
     #[serde(rename = "logo", default, skip_serializing_if = "Option::is_none")]
     pub logo: Option<String>,
-    #[serde(rename = "num_of_comments", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "num_of_comments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub num_of_comments: Option<i64>,
-    #[serde(rename = "num_of_reactions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "num_of_reactions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub num_of_reactions: Option<i64>,
     #[serde(rename = "post_link", default, skip_serializing_if = "Option::is_none")]
     pub post_link: Option<String>,
-    #[serde(rename = "published_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "published_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub published_at: Option<String>,
     #[serde(rename = "summary", default, skip_serializing_if = "Option::is_none")]
     pub summary: Option<String>,
