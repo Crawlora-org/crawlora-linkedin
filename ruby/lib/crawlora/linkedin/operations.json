@@ -1,0 +1,186 @@
+{
+  "platform": "linkedin",
+  "operationCount": 5,
+  "operationIds": [
+    "linkedin-company",
+    "linkedin-product",
+    "linkedin-product-categories",
+    "linkedin-products-search",
+    "linkedin-showcase"
+  ],
+  "methods": {
+    "company": "linkedin-company",
+    "product_categories": "linkedin-product-categories",
+    "product": "linkedin-product",
+    "products_search": "linkedin-products-search",
+    "showcase": "linkedin-showcase"
+  },
+  "operations": {
+    "linkedin-company": {
+      "id": "linkedin-company",
+      "method": "GET",
+      "path": "/linkedin/company/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LinkedIn Company ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "googledeepmind"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "linkedin-product-categories": {
+      "id": "linkedin-product-categories",
+      "method": "GET",
+      "path": "/linkedin/product/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Narrow results to categories matching this term. Omit to return every known category.",
+          "in": "query",
+          "name": "keyword",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "linkedin-product": {
+      "id": "linkedin-product",
+      "method": "GET",
+      "path": "/linkedin/product/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LinkedIn Product ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "microsoft-dynamics-microsoft-dynamics-365-business-central"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "linkedin-products-search": {
+      "id": "linkedin-products-search",
+      "method": "GET",
+      "path": "/linkedin/products/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search keyword, matched on word prefixes",
+          "in": "query",
+          "name": "keyword",
+          "type": "string",
+          "x-example": "crm"
+        },
+        {
+          "description": "Numeric category id from /linkedin/product/categories",
+          "in": "query",
+          "name": "category_id",
+          "type": "string",
+          "x-example": "1620"
+        },
+        {
+          "default": 0,
+          "description": "Upstream card offset, 0 to 1199",
+          "in": "query",
+          "maximum": 1199,
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "linkedin-showcase": {
+      "id": "linkedin-showcase",
+      "method": "GET",
+      "path": "/linkedin/showcase/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "LinkedIn Showcase Page ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "think-with-google"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

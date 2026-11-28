@@ -1,0 +1,924 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.Customer": {
+      "properties": {
+        "follower_count": {
+          "description": "Number of LinkedIn followers of the customer's company page.",
+          "example": 12345,
+          "type": "integer"
+        },
+        "industry": {
+          "description": "Industry listed for the customer company.",
+          "example": "Information Technology & Services",
+          "type": "string"
+        },
+        "link": {
+          "description": "LinkedIn URL of the customer's company page.",
+          "example": "https://www.linkedin.com/company/contoso/",
+          "type": "string"
+        },
+        "logo": {
+          "description": "URL of the customer's logo image.",
+          "example": "https://media.licdn.com/dms/image/v2/company-logo_100_100/company-logo_100_100/0/123456789/logo?e=2147483647&v=beta&t=xyz",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the featured customer company.",
+          "example": "Contoso Ltd.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.LinkedinCompanyResponse": {
+      "properties": {
+        "about": {
+          "description": "Company description from the About section.",
+          "example": "We’re a team of scientists, engineers...",
+          "type": "string"
+        },
+        "affiliated_pages": {
+          "description": "Related company pages listed as affiliated with this company.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Page"
+          },
+          "type": "array"
+        },
+        "company_size": {
+          "description": "Employee count range listed on the page, for example `501-1,000`.",
+          "example": "501-1,000",
+          "type": "string"
+        },
+        "follower_count": {
+          "description": "Number of LinkedIn followers of the company page.",
+          "example": 1176422,
+          "type": "integer"
+        },
+        "founded_on": {
+          "description": "Year the company was founded.",
+          "example": 2010,
+          "type": "integer"
+        },
+        "headline": {
+          "description": "Tagline shown under the company name.",
+          "example": "We're committed to solving intelligence, to advance science and benefit humanity.",
+          "type": "string"
+        },
+        "headquarters": {
+          "description": "Headquarters location as listed on the page.",
+          "example": "London, London",
+          "type": "string"
+        },
+        "industry": {
+          "description": "Industry listed on the company page, for example `Research Services`.",
+          "example": "Research Services",
+          "type": "string"
+        },
+        "link": {
+          "description": "LinkedIn URL of the company page.",
+          "example": "https://www.linkedin.com/company/googledeepmind",
+          "type": "string"
+        },
+        "locations": {
+          "description": "Office locations listed on the company page.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Location"
+          },
+          "type": "array"
+        },
+        "logo": {
+          "description": "URL of the company logo image.",
+          "example": "https://static.licdn.com/.../linkedin-bug-color.png",
+          "type": "string"
+        },
+        "name": {
+          "description": "Company name as shown on its LinkedIn page.",
+          "example": "Google DeepMind",
+          "type": "string"
+        },
+        "num_of_employees_on_linkedin": {
+          "description": "Number of employees who list the company on their LinkedIn profile.",
+          "example": 5590,
+          "type": "integer"
+        },
+        "products": {
+          "description": "Product Pages LinkedIn lists under the page's Products section.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Product"
+          },
+          "type": "array"
+        },
+        "similar_pages": {
+          "description": "Company pages LinkedIn suggests as similar to this company.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Page"
+          },
+          "type": "array"
+        },
+        "specialties": {
+          "description": "Specialties listed on the company page.",
+          "example": "Artificial Intelligence and Machine Learning",
+          "type": "string"
+        },
+        "type": {
+          "description": "Organization type listed on the page, for example `Privately Held`.",
+          "example": "Privately Held",
+          "type": "string"
+        },
+        "updates": {
+          "description": "Recent posts shown on the company page.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Update"
+          },
+          "type": "array"
+        },
+        "website": {
+          "description": "Company website address as listed on the page.",
+          "example": "https://www.deepmind.google",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.LinkedinProductResponse": {
+      "properties": {
+        "about": {
+          "description": "Product description from the About section.",
+          "example": "Streamline, manage, and grow your business with Dynamics 365 Business Central - a flexible, scalable, comprehensive business management solution for small and medium-sized businesses.",
+          "type": "string"
+        },
+        "category_link": {
+          "description": "LinkedIn URL of the product category page.",
+          "example": "https://www.linkedin.com/products/categories/business-management-software",
+          "type": "string"
+        },
+        "category_name": {
+          "description": "Name of the LinkedIn product category the product is listed in.",
+          "example": "Business Management Software",
+          "type": "string"
+        },
+        "cover_image": {
+          "description": "URL of the product page cover image.",
+          "example": "https://media.licdn.com/dms/image/v2/D4E1BAQF2jwQmfmDSiA/company-background_10000/B4EZYQcR0_HkAU-/0/1744032571051/microsoft_dynamics_cover?e=2147483647&v=beta&t=fUrpht_xQ4tCJkUKJcGr5hFyqQzXLxbETOV14KE5qk4",
+          "type": "string"
+        },
+        "external_link": {
+          "description": "URL of the product's own website, from the visit button on the page.",
+          "example": "https://dynamics.microsoft.com/en-us/business-central/overview/",
+          "type": "string"
+        },
+        "featured_customers": {
+          "description": "Customer companies featured on the product page.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Customer"
+          },
+          "type": "array"
+        },
+        "link": {
+          "description": "LinkedIn URL of the product page.",
+          "example": "https://www.linkedin.com/products/microsoft-dynamics-microsoft-dynamics-365-business-central",
+          "type": "string"
+        },
+        "logo": {
+          "description": "URL of the product logo image.",
+          "example": "https://media.licdn.com/dms/image/v2/C4E0BAQFXmfZJomhCcg/company-logo_100_100/company-logo_100_100/0/1630612268078/microsoft_dynamics_logo?e=2147483647&v=beta&t=2bAeeYjEdtNwIAdeHTqLAo6Av0AN3Ofe1vdzvN2ihpI",
+          "type": "string"
+        },
+        "medias": {
+          "description": "Media items shown on the product page, one entry per thumbnail.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Media"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Product name as shown on its LinkedIn page.",
+          "example": "Microsoft Dynamics 365 Business Central",
+          "type": "string"
+        },
+        "organization_link": {
+          "description": "LinkedIn URL of the page of the company that makes the product.",
+          "example": "https://www.linkedin.com/company/microsoft-dynamics/",
+          "type": "string"
+        },
+        "organization_name": {
+          "description": "Name of the company that makes the product.",
+          "example": "Microsoft Dynamics 365",
+          "type": "string"
+        },
+        "other_products": {
+          "description": "Other products listed on the page, such as more products from the same company.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Product"
+          },
+          "type": "array"
+        },
+        "similar_products": {
+          "description": "Products LinkedIn suggests as similar to this one.",
+          "items": {
+            "$ref": "#/definitions/linkedin.Product"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.Location": {
+      "properties": {
+        "address": {
+          "description": "Full street address of the location, as listed on the company page.",
+          "example": "Kings Cross, London, London N1C4AG, GB",
+          "type": "string"
+        },
+        "is_primary": {
+          "description": "Whether this is the company's primary location on LinkedIn.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.Media": {
+      "properties": {
+        "link": {
+          "description": "URL of the media thumbnail image.",
+          "example": "https://media.licdn.com/media/sample-video.mp4",
+          "type": "string"
+        },
+        "name": {
+          "description": "Caption of the media item on the product page.",
+          "example": "Product Demo Video",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.Page": {
+      "properties": {
+        "address": {
+          "description": "Location shown on the page card, for example `San Francisco, CA`.",
+          "example": "San Francisco, CA",
+          "type": "string"
+        },
+        "industry": {
+          "description": "Industry listed on the company page.",
+          "example": "Research Services",
+          "type": "string"
+        },
+        "link": {
+          "description": "LinkedIn URL of the company page.",
+          "example": "https://www.linkedin.com/company/openai",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the company page.",
+          "example": "OpenAI",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.Product": {
+      "properties": {
+        "category_link": {
+          "description": "LinkedIn URL of the product category page.",
+          "example": "https://www.linkedin.com/products/categories/business-management-software",
+          "type": "string"
+        },
+        "category_name": {
+          "description": "Name of the LinkedIn product category the product is listed in.",
+          "example": "Business Management Software",
+          "type": "string"
+        },
+        "link": {
+          "description": "LinkedIn URL of the product page.",
+          "example": "https://www.linkedin.com/products/odoo/",
+          "type": "string"
+        },
+        "logo": {
+          "description": "URL of the product logo image.",
+          "example": "https://media.licdn.com/dms/image/v2/D4E0BAQF91OMQCIi4dQ/company-logo_100_100/company-logo_100_100/0/1691657301051/odoo_logo?e=2147483647&v=beta&t=JfXKr0197Ib_ujXsUsYwXtga3l87Seko0icAH53nrHo",
+          "type": "string"
+        },
+        "name": {
+          "description": "Product name as shown on LinkedIn.",
+          "example": "Odoo",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.ProductCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/linkedin.ProductCategoryItem"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 620,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.ProductCategoryItem": {
+      "properties": {
+        "id": {
+          "example": "1620",
+          "type": "string"
+        },
+        "link": {
+          "example": "https://www.linkedin.com/products/categories/healthcare-crm-software",
+          "type": "string"
+        },
+        "name": {
+          "example": "Healthcare CRM Software",
+          "type": "string"
+        },
+        "universal_name": {
+          "example": "healthcare-crm-software",
+          "type": "string"
+        },
+        "urn": {
+          "example": "urn:li:standardizedProductCategory:1620",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.ProductSearchResultItem": {
+      "properties": {
+        "category_link": {
+          "example": "https://www.linkedin.com/products/categories/sales-intelligence-software",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Sales Intelligence Software",
+          "type": "string"
+        },
+        "description": {
+          "example": "Sales Navigator helps sellers have high-quality conversations with the people that matter, at scale.",
+          "type": "string"
+        },
+        "id": {
+          "example": "linkedin-sales-navigator",
+          "type": "string"
+        },
+        "link": {
+          "example": "https://www.linkedin.com/products/linkedin-sales-navigator",
+          "type": "string"
+        },
+        "logo": {
+          "example": "https://media.licdn.com/dms/image/v2/D4E33AQFKTZDLqpinzQ/productpage-logo-image_100_100/B4EZX4WGqkHUAY-/0/1743628299227/linkedin_sales_navigator_logo",
+          "type": "string"
+        },
+        "name": {
+          "example": "LinkedIn Sales Navigator",
+          "type": "string"
+        },
+        "organization_name": {
+          "example": "LinkedIn",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.ProductsSearchResponse": {
+      "properties": {
+        "next_start": {
+          "description": "NextStart is the offset for the following page, omitted once LinkedIn's\nguest search stops returning results (see ProductSearchResultCap).",
+          "example": 10,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/linkedin.ProductSearchResultItem"
+          },
+          "type": "array"
+        },
+        "start": {
+          "example": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total is only populated on the first page (start=0), where it is read\nfrom LinkedIn's server-rendered result count.",
+          "example": 145986,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.Update": {
+      "properties": {
+        "author": {
+          "description": "Name of the page that published the post.",
+          "example": "Google DeepMind",
+          "type": "string"
+        },
+        "author_link": {
+          "description": "LinkedIn URL of the page that published the post.",
+          "example": "https://uk.linkedin.com/company/googledeepmind",
+          "type": "string"
+        },
+        "images": {
+          "description": "URLs of the images attached to the post.",
+          "example": [
+            "[\"https://example.com/image1.jpg\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_reposted": {
+          "description": "Whether the post is a repost of another LinkedIn post.",
+          "example": false,
+          "type": "boolean"
+        },
+        "logo": {
+          "description": "URL of the logo image of the page that published the post.",
+          "example": "https://media.licdn.com/dms/image/v2/D4E0BAQEntrYwxPlbQA/company-logo_100_100/0/googledeepmind_logo",
+          "type": "string"
+        },
+        "num_of_comments": {
+          "description": "Number of comments on the post.",
+          "example": 21,
+          "type": "integer"
+        },
+        "num_of_reactions": {
+          "description": "Number of reactions on the post.",
+          "example": 571,
+          "type": "integer"
+        },
+        "post_link": {
+          "description": "LinkedIn URL of the post.",
+          "example": "https://www.linkedin.com/posts/googledeepmind_thomas-story-activity-7313245349987385346-5COL",
+          "type": "string"
+        },
+        "published_at": {
+          "description": "How long ago the post was published, as LinkedIn shows it, for example `1w`.",
+          "example": "1w",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Text of the post.",
+          "example": "When his son was diagnosed with a rare disease, Googler Thomas Wagner...",
+          "type": "string"
+        },
+        "videos": {
+          "description": "URLs of the videos attached to the post.",
+          "example": [
+            "[\"https://example.com/video1.mp4\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.companyResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/linkedin.LinkedinCompanyResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.productCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/linkedin.ProductCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/linkedin.LinkedinProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.productsSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/linkedin.ProductsSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "linkedin.showcaseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/linkedin.LinkedinCompanyResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/linkedin/company/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a LinkedIn company page by its company `id`. The response has the name, headline, about text, industry, company size, employee count on LinkedIn, follower count, founding year, headquarters, locations, specialties, website, logo, Products section cards, affiliated and similar pages, and recent updates with reactions and comment counts.",
+        "operationId": "linkedin-company",
+        "parameters": [
+          {
+            "description": "LinkedIn Company ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "googledeepmind"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/linkedin.companyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid company ID",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get LinkedIn Company info by ID",
+        "tags": [
+          "linkedin"
+        ]
+      }
+    },
+    "/linkedin/product/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the standardized product categories accepted by the products/search endpoint's category_id filter. With a keyword, returns matching categories from LinkedIn's own category search. Without one, returns every known category.",
+        "operationId": "linkedin-product-categories",
+        "parameters": [
+          {
+            "description": "Narrow results to categories matching this term. Omit to return every known category.",
+            "in": "query",
+            "name": "keyword",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/linkedin.productCategoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "LinkedIn upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover LinkedIn product categories",
+        "tags": [
+          "linkedin"
+        ]
+      }
+    },
+    "/linkedin/product/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a LinkedIn product page by its product `id`. The response has the name, about text, category, owning organization, external link, logo, cover image, media items, featured customers with industry and follower count, and lists of other and similar products.",
+        "operationId": "linkedin-product",
+        "parameters": [
+          {
+            "description": "LinkedIn Product ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "microsoft-dynamics-microsoft-dynamics-365-business-central"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/linkedin.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid Params",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get LinkedIn Product info by ID",
+        "tags": [
+          "linkedin"
+        ]
+      }
+    },
+    "/linkedin/products/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of LinkedIn's public product directory search results, optionally scoped to a keyword and/or category. Keyword matching is on word prefixes. start is an upstream card offset advanced by the previous response's next_start; LinkedIn's guest search stops returning results at offset 1200.",
+        "operationId": "linkedin-products-search",
+        "parameters": [
+          {
+            "description": "Search keyword, matched on word prefixes",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "crm"
+          },
+          {
+            "description": "Numeric category id from /linkedin/product/categories",
+            "in": "query",
+            "name": "category_id",
+            "type": "string",
+            "x-example": "1620"
+          },
+          {
+            "default": 0,
+            "description": "Upstream card offset, 0 to 1199",
+            "in": "query",
+            "maximum": 1199,
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/linkedin.productsSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid Params",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "LinkedIn upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the LinkedIn product directory",
+        "tags": [
+          "linkedin"
+        ]
+      }
+    },
+    "/linkedin/showcase/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a LinkedIn showcase page by its showcase page `id`. The response has the name, headline, about text, industry, follower count, employees on LinkedIn, headquarters, locations, specialties, website, logo, Products section cards when present, affiliated and similar pages, and recent updates with reactions and comment counts.",
+        "operationId": "linkedin-showcase",
+        "parameters": [
+          {
+            "description": "LinkedIn Showcase Page ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "think-with-google"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/linkedin.showcaseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid Params",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Linkedin Showcase Page Info",
+        "tags": [
+          "linkedin"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "linkedin"
+    }
+  ]
+}
