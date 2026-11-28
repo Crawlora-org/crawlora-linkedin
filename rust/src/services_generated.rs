@@ -59,29 +59,59 @@ pub struct LinkedinApi {
 
 impl LinkedinApi {
     pub async fn company(&self, params: LinkedinCompanyParams) -> Result<ApiResponse, Error> {
-        self.inner.call("linkedin-company", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "linkedin-company",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn product_categories(
         &self,
         params: LinkedinProductCategoriesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("linkedin-product-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "linkedin-product-categories",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn product(&self, params: LinkedinProductParams) -> Result<ApiResponse, Error> {
-        self.inner.call("linkedin-product", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "linkedin-product",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn products_search(
         &self,
         params: LinkedinProductsSearchParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("linkedin-products-search", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "linkedin-products-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn showcase(&self, params: LinkedinShowcaseParams) -> Result<ApiResponse, Error> {
-        self.inner.call("linkedin-showcase", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "linkedin-showcase",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
 }
