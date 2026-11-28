@@ -1,4 +1,6 @@
-use crawlora_linkedin::{Client, LinkedinProductCategoriesParams, ModelLinkedinProductCategoriesResponseDoc};
+use crawlora_linkedin::{
+    Client, LinkedinProductCategoriesParams, ModelLinkedinProductCategoriesResponseDoc,
+};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

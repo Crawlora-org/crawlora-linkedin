@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            linkedin: LinkedinApi { inner: Arc::clone(&inner) },
+            linkedin: LinkedinApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -60,11 +62,7 @@ pub struct LinkedinApi {
 impl LinkedinApi {
     pub async fn company(&self, params: LinkedinCompanyParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "linkedin-company",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("linkedin-company", &params, RequestOptions::default())
             .await
     }
 
@@ -83,11 +81,7 @@ impl LinkedinApi {
 
     pub async fn product(&self, params: LinkedinProductParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "linkedin-product",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("linkedin-product", &params, RequestOptions::default())
             .await
     }
 
@@ -106,12 +100,7 @@ impl LinkedinApi {
 
     pub async fn showcase(&self, params: LinkedinShowcaseParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "linkedin-showcase",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("linkedin-showcase", &params, RequestOptions::default())
             .await
     }
-
 }
