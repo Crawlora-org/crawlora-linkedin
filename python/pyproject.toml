@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-linkedin"
 version = "0.1.0"
-description = "Crawlora LinkedIn API client with 5 endpoints for public company and product catalogue data"
+description = "Python client for Crawlora's hosted LinkedIn API. Access public company and product catalogue data."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "linkedin", "linkedin-api", "linkedin-scraper", "linkedin-data"]
 requires-python = ">=3.10"
