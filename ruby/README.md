@@ -2,6 +2,8 @@
 
 This Ruby gem calls Crawlora's hosted LinkedIn API at `https://api.crawlora.net/api/v1`. It exposes 5 endpoints covering public company and product catalogue data; it does not call or scrape LinkedIn directly. Requests require your Crawlora API key and use your account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=linkedin-ruby-playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=linkedin-ruby-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=linkedin-ruby-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=linkedin-ruby-pricing)
+
 ## Install
 
 ```ruby

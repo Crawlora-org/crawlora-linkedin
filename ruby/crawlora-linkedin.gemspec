@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-linkedin"
   spec.version = Crawlora::Linkedin::VERSION
   spec.summary = "LinkedIn API client for Crawlora (5 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted LinkedIn API. Covers public company and product catalogue data across 5 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted LinkedIn API. Access public company and product catalogue data. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

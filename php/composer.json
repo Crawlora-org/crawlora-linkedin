@@ -1,6 +1,6 @@
 {
   "name": "crawlora/linkedin",
-  "description": "Crawlora LinkedIn API client with 5 endpoints for public company and product catalogue data",
+  "description": "PHP client for Crawlora's hosted LinkedIn API. Access public company and product catalogue data.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -35,6 +35,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=linkedin-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-linkedin",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=linkedin-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-linkedin/blob/main/php/README.md"
   }
 }
